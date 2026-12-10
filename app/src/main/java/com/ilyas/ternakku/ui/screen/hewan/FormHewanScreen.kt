@@ -11,6 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.ilyas.ternakku.data.model.request.HewanRequest
@@ -110,6 +111,7 @@ fun FormHewanScreen(
                         onValueChange = { nama = it },
                         label = { Text(strings.nameLabel) },
                         modifier = Modifier.fillMaxWidth(),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                         singleLine = true
                     )
                     Spacer(modifier = Modifier.height(8.dp))
@@ -119,6 +121,7 @@ fun FormHewanScreen(
                         onValueChange = { jenis = it },
                         label = { Text(strings.typeHint) },
                         modifier = Modifier.fillMaxWidth(),
+                        keyboardOptions = KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Next),
                         singleLine = true
                     )
                     Spacer(modifier = Modifier.height(8.dp))
@@ -127,7 +130,7 @@ fun FormHewanScreen(
                         value = harga,
                         onValueChange = { harga = it },
                         label = { Text(strings.priceLabel.replace(": ","")) },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = androidx.compose.ui.text.input.ImeAction.Next),
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true
                     )
@@ -139,6 +142,7 @@ fun FormHewanScreen(
                         label = { Text(strings.birthDateHint) },
                         placeholder = { Text(strings.optional) },
                         modifier = Modifier.fillMaxWidth(),
+                        keyboardOptions = KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done),
                         singleLine = true
                     )
                     Spacer(modifier = Modifier.height(8.dp))
