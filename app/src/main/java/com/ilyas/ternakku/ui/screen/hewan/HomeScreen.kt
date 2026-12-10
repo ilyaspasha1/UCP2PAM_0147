@@ -98,11 +98,22 @@ fun HomeScreen(
                 }
                 is UIState.Success -> {
                     if (state.data.isEmpty()) {
-                        Text(
-                            text = strings.noData,
+                        Column(
                             modifier = Modifier.align(Alignment.Center),
-                            style = MaterialTheme.typography.bodyLarge
-                        )
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Refresh, // Placeholder for actual graphic
+                                contentDescription = null,
+                                modifier = Modifier.size(64.dp).padding(bottom = 16.dp),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                            )
+                            Text(
+                                text = strings.noData,
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     } else {
                         LazyColumn(
                             contentPadding = PaddingValues(16.dp),
