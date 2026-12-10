@@ -17,6 +17,8 @@ import com.ilyas.ternakku.data.model.request.LoginRequest
 import com.ilyas.ternakku.ui.viewmodel.AuthViewModel
 import com.ilyas.ternakku.utils.LocalAppStrings
 import com.ilyas.ternakku.utils.UIState
+import com.ilyas.ternakku.utils.ValidationUtils
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -34,6 +36,7 @@ fun LoginScreen(
     // Display error messages using Snackbar
     val snackbarHostState = remember { SnackbarHostState() }
     val strings = LocalAppStrings.current
+    val coroutineScope = rememberCoroutineScope()
 
     LaunchedEffect(loginState) {
         when (loginState) {
@@ -107,7 +110,11 @@ fun LoginScreen(
 
             Button(
                 onClick = {
-                    if (email.isNotBlank() && password.isNotBlank()) {
+                    if (!ValidationUtils.isValidEmail(email)) {
+                        coroutineScope.launch { snackbarHostState.showSnackbar(strings.emailInvalid) }
+                    } else if (!ValidationUtils.isNotEmpty(password)) {
+                        coroutineScope.launch { snackbarHostState.showSnackbar(strings.wrongPassword) }
+                    } else {
                         viewModel.login(LoginRequest(email, password), strings)
                     }
                 },
