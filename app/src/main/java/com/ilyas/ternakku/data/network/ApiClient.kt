@@ -9,6 +9,10 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
+/**
+ * Singleton object for configuring and providing the Retrofit instance.
+ * Automatically injects the JWT Authorization token into requests.
+ */
 object ApiClient {
     private const val BASE_URL = "http://10.0.2.2:3000/"
     
