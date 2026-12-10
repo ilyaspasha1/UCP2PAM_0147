@@ -59,9 +59,9 @@ com.ilyas.ternakku
 
 ## Screenshots
 
-| Login | Home / List | Detail | Add / Edit |
+| Login | Livestock List | Livestock Details | Add Livestock |
 | :---: | :---: | :---: | :---: |
-| *(Insert Screenshot Here)* | *(Insert Screenshot Here)* | *(Insert Screenshot Here)* | *(Insert Screenshot Here)* |
+| <img src="screenshots/login.png" width="220"/> | <img src="screenshots/livestock_list.png" width="220"/> | <img src="screenshots/livestock_detail.png" width="220"/> | <img src="screenshots/form_hewan.png" width="220"/> |
 
 ## Author
 * **Name:** Muhammad Ilyas
