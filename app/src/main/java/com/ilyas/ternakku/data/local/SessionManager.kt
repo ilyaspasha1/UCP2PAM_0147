@@ -12,6 +12,10 @@ import kotlinx.coroutines.flow.map
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "session_prefs")
 
+/**
+ * Manages user session and application preferences using Androidx DataStore.
+ * Handles storage and retrieval of authentication tokens and language preferences.
+ */
 class SessionManager(private val context: Context) {
 
     companion object {
