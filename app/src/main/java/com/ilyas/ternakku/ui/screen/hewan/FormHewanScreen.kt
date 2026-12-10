@@ -39,6 +39,16 @@ fun FormHewanScreen(
     var tanggalLahir by remember { mutableStateOf("") }
     var status by remember { mutableStateOf("tersedia") }
 
+    val namaError = remember(nama) {
+        if (nama.isNotEmpty() && !nama.matches(Regex("^[a-zA-Z\\s]+$"))) "Hanya huruf dan spasi yang diizinkan" else null
+    }
+    val jenisError = remember(jenis) {
+        if (jenis.isNotEmpty() && !jenis.matches(Regex("^[a-zA-Z\\s]+$"))) "Hanya huruf dan spasi yang diizinkan" else null
+    }
+    val hargaError = remember(harga) {
+        if (harga.isNotEmpty() && !harga.matches(Regex("^[1-9][0-9]*$"))) "Hanya angka positif tanpa desimal yang diizinkan" else null
+    }
+
     val context = LocalContext.current
     var expandedStatus by remember { mutableStateOf(false) }
     val statusOptions = listOf("tersedia", "terjual")
@@ -112,7 +122,9 @@ fun FormHewanScreen(
                         label = { Text(strings.nameLabel) },
                         modifier = Modifier.fillMaxWidth(),
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
-                        singleLine = true
+                        singleLine = true,
+                        isError = namaError != null,
+                        supportingText = { if (namaError != null) Text(namaError) }
                     )
                     Spacer(modifier = Modifier.height(8.dp))
 
@@ -121,8 +133,10 @@ fun FormHewanScreen(
                         onValueChange = { jenis = it },
                         label = { Text(strings.typeHint) },
                         modifier = Modifier.fillMaxWidth(),
-                        keyboardOptions = KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Next),
-                        singleLine = true
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                        singleLine = true,
+                        isError = jenisError != null,
+                        supportingText = { if (jenisError != null) Text(jenisError) }
                     )
                     Spacer(modifier = Modifier.height(8.dp))
 
@@ -130,9 +144,11 @@ fun FormHewanScreen(
                         value = harga,
                         onValueChange = { harga = it },
                         label = { Text(strings.priceLabel.replace(": ","")) },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = androidx.compose.ui.text.input.ImeAction.Next),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Next),
                         modifier = Modifier.fillMaxWidth(),
-                        singleLine = true
+                        singleLine = true,
+                        isError = hargaError != null,
+                        supportingText = { if (hargaError != null) Text(hargaError) }
                     )
                     Spacer(modifier = Modifier.height(8.dp))
 
@@ -142,7 +158,7 @@ fun FormHewanScreen(
                         label = { Text(strings.birthDateHint) },
                         placeholder = { Text(strings.optional) },
                         modifier = Modifier.fillMaxWidth(),
-                        keyboardOptions = KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                         singleLine = true
                     )
                     Spacer(modifier = Modifier.height(8.dp))
@@ -178,7 +194,8 @@ fun FormHewanScreen(
 
                     Button(
                         onClick = {
-                            if (nama.isNotBlank() && jenis.isNotBlank() && harga.isNotBlank()) {
+                            val isFormatValid = namaError == null && jenisError == null && hargaError == null
+                            if (nama.isNotBlank() && jenis.isNotBlank() && harga.isNotBlank() && isFormatValid) {
                                 val priceInt = harga.toIntOrNull()
                                 if (priceInt != null && priceInt > 0) {
                                     val request = HewanRequest(
