@@ -65,5 +65,5 @@ com.ilyas.ternakku
 
 ## Author
 * **Name:** Muhammad Ilyas
-* **NIM:** *(Insert your NIM here)*
+* **NIM:** 20240140147
 * **Class:** D
