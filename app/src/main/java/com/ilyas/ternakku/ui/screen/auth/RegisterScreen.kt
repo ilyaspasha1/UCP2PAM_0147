@@ -19,6 +19,8 @@ import com.ilyas.ternakku.data.model.request.RegisterRequest
 import com.ilyas.ternakku.ui.viewmodel.AuthViewModel
 import com.ilyas.ternakku.utils.LocalAppStrings
 import com.ilyas.ternakku.utils.UIState
+import com.ilyas.ternakku.utils.ValidationUtils
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -36,6 +38,7 @@ fun RegisterScreen(
 
     val snackbarHostState = remember { SnackbarHostState() }
     val strings = LocalAppStrings.current
+    val coroutineScope = rememberCoroutineScope()
 
     val context = LocalContext.current
 
@@ -123,7 +126,13 @@ fun RegisterScreen(
 
             Button(
                 onClick = {
-                    if (username.isNotBlank() && email.isNotBlank() && password.isNotBlank()) {
+                    if (!ValidationUtils.isNotEmpty(username)) {
+                        coroutineScope.launch { snackbarHostState.showSnackbar(strings.usernameRequired) }
+                    } else if (!ValidationUtils.isValidEmail(email)) {
+                        coroutineScope.launch { snackbarHostState.showSnackbar(strings.emailInvalid) }
+                    } else if (!ValidationUtils.isValidPassword(password)) {
+                        coroutineScope.launch { snackbarHostState.showSnackbar(strings.passwordMinLength) }
+                    } else {
                         viewModel.register(RegisterRequest(username, email, password), strings)
                     }
                 },
